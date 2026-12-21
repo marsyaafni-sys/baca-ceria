@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BacaCeria — Belajar Membaca Sambil Bermain!</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Nunito -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        fredoka: ['Fredoka', 'sans-serif'],
+                        nunito: ['Nunito', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- File CSS Terpisah -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="relative">
+
+    <!-- Mobile App Shell Container -->
+    <div class="mobile-shell">
+
+        <!-- Opening / Splash Screen Overlay (Whimsical Pastel Forest Style) -->
+        <div id="opening-screen"
+            class="absolute inset-0 z-50 flex flex-col items-center justify-between px-6 py-8 text-center bg-gradient-to-b from-[#BDEEFF] via-[#DDF6FF] to-[#8BE25B] transition-all duration-500 ease-out overflow-hidden">
+
+            <!-- Pastel Forest & Meadow SVG Backdrop -->
+            <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+                <!-- Soft clouds -->
+                <g fill="#FFFFFF" opacity="0.82">
+                    <rect x="28" y="88" width="90" height="24" rx="12"/>
+                    <circle cx="56" cy="84" r="18"/>
+                    <circle cx="84" cy="88" r="14"/>
+                    <rect x="268" y="128" width="96" height="22" rx="11"/>
+                    <circle cx="300" cy="122" r="16"/>
+                    <circle cx="330" cy="126" r="13"/>
+                </g>
+                <!-- Distant hill -->
+                <path d="M-20 490 Q110 420 220 470 T430 460 L430 820 L-20 820 Z" fill="#B5F0A5" opacity="0.7"/>
+                <!-- Oval Pastel Trees -->
+                <g>
+                    <!-- Left peach tree -->
+                    <rect x="40" y="290" width="76" height="230" rx="38" fill="#F29E8B"/>
+                    <path d="M78 335 L78 520 M78 380 L58 360 M78 415 L98 395" stroke="#BA6B5B" stroke-width="4" stroke-linecap="round"/>
+                    <!-- Left yellow tree -->
+                    <rect x="-12" y="345" width="72" height="190" rx="36" fill="#FCE57B"/>
+                    <path d="M24 390 L24 535 M24 430 L42 412" stroke="#C5A946" stroke-width="4" stroke-linecap="round"/>
+                    <!-- Right peach tree -->
+                    <rect x="286" y="280" width="82" height="245" rx="41" fill="#F09A87"/>
+                    <path d="M327 328 L327 525 M327 375 L307 355 M327 410 L347 390" stroke="#BA6B5B" stroke-width="4" stroke-linecap="round"/>
+                    <!-- Right yellow tree -->
+                    <rect x="342" y="340" width="70" height="195" rx="35" fill="#F9E072"/>
+                    <path d="M377 385 L377 535 M377 425 L358 408" stroke="#C5A946" stroke-width="4" stroke-linecap="round"/>
+                </g>
+                <!-- Foreground Meadow -->
+                <path d="M-20 515 Q90 480 200 510 T420 498 L420 820 L-20 820 Z" fill="#8CD957"/>
+                <!-- Cute Pond Accent -->
+                <ellipse cx="320" cy="650" rx="68" ry="22" fill="#7DE0F7" opacity="0.85"/>
+                <ellipse cx="305" cy="647" rx="32" ry="7" fill="#FFFFFF" opacity="0.45"/>
+                <!-- Bushes & Mushrooms -->
+                <circle cx="52" cy="590" r="24" fill="#46B87A"/>
+                <circle cx="76" cy="598" r="18" fill="#5AC988"/>
+                <circle cx="348" cy="568" r="22" fill="#46B87A"/>
+                <!-- Red mushroom -->
+                <rect x="74" y="646" width="12" height="20" rx="5" fill="#FFF7E8"/>
+                <path d="M58 648 C58 626 102 626 102 648 Z" fill="#E87A35"/>
+                <circle cx="70" cy="639" r="3" fill="#FFFFFF"/>
+                <circle cx="88" cy="641" r="2.5" fill="#FFFFFF"/>
+                <!-- Cyan mushroom -->
+                <rect x="312" y="676" width="10" height="16" rx="4" fill="#FFF7E8"/>
+                <path d="M298 678 C298 660 336 660 336 678 Z" fill="#2AD1BC"/>
+                <circle cx="310" cy="670" r="2.5" fill="#FFFFFF"/>
+                <circle cx="323" cy="672" r="2" fill="#FFFFFF"/>
+                <!-- Butterflies -->
+                <g fill="#FFFFFF" opacity="0.9">
+                    <circle cx="115" cy="575" r="4"/><circle cx="122" cy="578" r="3"/>
+                    <circle cx="280" cy="550" r="4"/><circle cx="287" cy="553" r="3"/>
+                </g>
+            </svg>
+
+            <!-- Top Badge -->
+            <div class="relative z-10 mt-2">
+                <div class="inline-flex items-center gap-1.5 bg-white/95 px-4 py-1.5 rounded-full border-2 border-white shadow-md">
+                    <span>🌈</span>
+                    <span class="font-nunito font-extrabold text-xs text-indigo-600 uppercase tracking-wider">Aplikasi PAUD 3–7 Tahun</span>
+                </div>
+            </div>
+
+            <!-- Center Doodle Animal Squad & Title -->
+            <div class="relative z-10 flex flex-col items-center">
+                <!-- Mihua-Style Doodle Squad -->
+                <div class="relative w-64 h-48 mb-2" aria-hidden="true">
+                    <!-- Top-Center: Yellow Cat/Shiba leaping high -->
+                    <svg class="absolute top-0 left-[32%] w-16 h-16 animate-jump-2 z-20" viewBox="0 0 120 125">
+                        <path d="M26 42 L22 14 L50 28 Z" fill="#18181B"/>
+                        <path d="M72 28 L96 14 L94 42" fill="none" stroke="#18181B" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+                        <circle cx="60" cy="64" r="42" fill="#FBBF24"/>
+                        <path d="M40 57 L50 61 L42 66" fill="none" stroke="#18181B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M80 57 L70 61 L78 66" fill="none" stroke="#18181B" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="34" cy="67" r="6.5" fill="#F43F5E"/>
+                        <circle cx="86" cy="67" r="6.5" fill="#F43F5E"/>
+                        <ellipse cx="60" cy="68" rx="9" ry="7.5" fill="#FEF3C7"/>
+                        <ellipse cx="60" cy="66" rx="5.5" ry="4" fill="#18181B"/>
+                        <path d="M58 72 Q64 78 68 70" fill="none" stroke="#18181B" stroke-width="3.5" stroke-linecap="round"/>
+                        <path d="M46 100 L60 107 L46 115 Z M74 100 L60 107 L74 115 Z" fill="#EF4444"/>
+                        <circle cx="60" cy="107" r="3.5" fill="#DC2626"/>
+                    </svg>
+
+                    <!-- Mid-Right: Purple Octopus with Black Hat -->
+                    <svg class="absolute top-6 right-1 w-20 h-20 animate-jump-1 z-20" viewBox="0 0 120 120">
+                        <ellipse cx="60" cy="34" rx="24" ry="6" fill="#18181B"/>
+                        <path d="M46 32 L54 12 L66 12 L74 32 Z" fill="#18181B"/>
+                        <path d="M24 98 C16 98 18 82 26 78 C28 50 38 32 60 32 C82 32 92 50 94 78 C102 82 104 98 96 98 C90 106 80 106 76 100 C70 108 50 108 44 100 C40 106 30 106 24 98 Z" fill="#8B5CF6"/>
+                        <rect x="52" y="52" width="5" height="12" rx="2.5" fill="#18181B"/>
+                        <rect x="63" y="52" width="5" height="12" rx="2.5" fill="#18181B"/>
+                        <circle cx="38" cy="64" r="6" fill="#F472B6"/>
+                        <circle cx="82" cy="64" r="6" fill="#F472B6"/>
+                        <circle cx="60" cy="74" r="12" fill="#FBBF24"/>
+                        <path d="M55 72 Q60 80 65 72" fill="none" stroke="#EF4444" stroke-width="3.5" stroke-linecap="round"/>
+                    </svg>
+
+                    <!-- Left: Yellow Giraffe -->
+                    <svg class="absolute bottom-2 left-0 w-20 h-24 animate-jump-1 z-10" viewBox="0 0 120 120">
+                        <path d="M62 24 L62 12 M78 24 L78 12" stroke="#18181B" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="62" cy="12" r="5" fill="#FFFFFF" stroke="#18181B" stroke-width="3.5"/>
+                        <circle cx="78" cy="12" r="5" fill="#FFFFFF" stroke="#18181B" stroke-width="3.5"/>
+                        <path d="M88 26 C100 22 102 36 88 38" fill="#FEF08A" stroke="#18181B" stroke-width="3.5" stroke-linecap="round"/>
+                        <path d="M88 38 C98 44 98 52 88 58 C98 64 98 72 88 78 C98 84 98 92 88 98 C98 104 98 110 88 116" fill="none" stroke="#18181B" stroke-width="4.5" stroke-linecap="round"/>
+                        <path d="M46 116 L46 26 C46 22 88 22 88 26 L88 116 Z" fill="#FBBF24"/>
+                        <rect x="22" y="28" width="32" height="24" rx="11" fill="#FDE047"/>
+                        <path d="M30 35 L35 41 L40 35 M35 41 L35 47" fill="none" stroke="#18181B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <rect x="64" y="54" width="24" height="16" rx="7" fill="#F97316"/>
+                        <rect x="52" y="78" width="20" height="14" rx="6" fill="#F97316"/>
+                        <rect x="60" y="29" width="4" height="9" rx="2" fill="#18181B"/>
+                        <rect x="70" y="29" width="4" height="9" rx="2" fill="#18181B"/>
+                    </svg>
+
+                    <!-- Teal Dino with Pink Bowtie -->
+                    <svg class="absolute bottom-20 left-[38%] w-12 h-12 animate-jump-2 z-20" viewBox="0 0 120 120">
+                        <path d="M22 110 C18 76 26 42 42 36 C42 20 78 20 78 36 C94 42 102 76 98 110 Z" fill="#2A9D8F"/>
+                        <path d="M28 58 L42 63 M24 72 L40 77 M92 58 L78 63 M96 72 L80 77" stroke="#A3E635" stroke-width="6" stroke-linecap="round"/>
+                        <rect x="52" y="34" width="5" height="13" rx="2.5" fill="#18181B"/>
+                        <rect x="63" y="34" width="5" height="13" rx="2.5" fill="#18181B"/>
+                        <path d="M52 54 Q60 64 68 53" fill="none" stroke="#18181B" stroke-width="4.5" stroke-linecap="round"/>
+                        <path d="M40 88 L60 99 L40 110 Z M80 88 L60 99 L80 110 Z" fill="#F9A8D4"/>
+                        <circle cx="60" cy="99" r="4.5" fill="#F472B6"/>
+                    </svg>
+
+                    <!-- Center-Bottom Hero: Cyan Party-Hat Bear -->
+                    <svg class="absolute bottom-0 left-[24%] w-28 h-28 animate-owl z-30" viewBox="0 0 110 110">
+                        <path d="M40 34 L55 8 L70 34 Z" fill="#A855F7"/>
+                        <circle cx="55" cy="8" r="5" fill="#FDE047"/>
+                        <rect x="38" y="31" width="34" height="5" rx="2.5" fill="#18181B"/>
+                        <circle cx="24" cy="40" r="11" fill="#A855F7"/>
+                        <circle cx="24" cy="40" r="6" fill="#FFFFFF"/>
+                        <circle cx="86" cy="40" r="11" fill="#A855F7"/>
+                        <circle cx="86" cy="40" r="6" fill="#FFFFFF"/>
+                        <path d="M18 82 C16 44 26 32 55 32 C84 32 94 44 92 82 C92 94 80 98 55 98 C30 98 18 94 18 82 Z" fill="#67E8F9"/>
+                        <path d="M33 65 C33 88 77 88 77 65" fill="none" stroke="#18181B" stroke-width="5" stroke-linecap="round"/>
+                        <ellipse cx="55" cy="66" rx="18" ry="15" fill="#38BDF8"/>
+                        <path d="M55 62 L55 77" stroke="#18181B" stroke-width="4.5" stroke-linecap="round"/>
+                        <ellipse cx="55" cy="62" rx="6" ry="4.5" fill="#18181B"/>
+                        <ellipse cx="42" cy="51" rx="3.2" ry="5" fill="#18181B"/>
+                        <ellipse cx="68" cy="51" rx="3.2" ry="5" fill="#18181B"/>
+                    </svg>
+
+                    <!-- Bottom-Right: Cute Penguin -->
+                    <svg class="absolute bottom-2 right-2 w-16 h-16 animate-jump-2 z-20" viewBox="0 0 110 115">
+                        <path d="M55 24 C45 14 55 4 64 12 C69 16 64 24 56 22" fill="none" stroke="#18181B" stroke-width="4.5" stroke-linecap="round"/>
+                        <path d="M18 96 C16 44 32 22 55 22 C78 22 94 44 92 96" fill="#18181B"/>
+                        <path d="M26 96 C26 62 34 42 46 42 C51 42 53 46 55 48 C57 46 59 42 64 42 C76 42 84 62 84 96 Z" fill="#FFFFFF"/>
+                        <ellipse cx="43" cy="56" rx="3.2" ry="5.2" fill="#18181B"/>
+                        <ellipse cx="67" cy="56" rx="3.2" ry="5.2" fill="#18181B"/>
+                        <path d="M46 65 Q55 61 64 65 L55 77 Z" fill="#F43F5E" stroke="#E11D48" stroke-width="2" stroke-linejoin="round"/>
+                        <path d="M45 86 L55 91 L45 97 Z M65 86 L55 91 L65 97 Z" fill="#F43F5E"/>
+                        <circle cx="55" cy="91" r="2.8" fill="#E11D48"/>
+                    </svg>
+                </div>
+
+                <h1 class="text-5xl font-bold tracking-tight text-slate-900 drop-shadow-[0_4px_0_rgba(255,255,255,0.95)] mb-2">
+                    Baca<span class="text-[#F5793B]">Ceria</span>
+                </h1>
+                <p class="font-nunito font-extrabold text-sm text-slate-700 bg-white/85 px-4 py-1.5 rounded-full shadow-sm">
+                    Belajar Membaca Sambil Bermain!
+                </p>
+            </div>
+
+            <!-- Bottom Login & Start Buttons -->
+            <div class="relative z-10 w-full max-w-[330px] mb-2">
+                <div class="grid grid-cols-2 gap-3.5">
+                    <button onclick="openLoginModal()"
+                        class="btn-3d btn-shadow-amber w-full bg-[#FCCA59] text-[#6B4A08] font-bold text-xl py-3.5 rounded-[1.4rem] border-4 border-white flex items-center justify-center gap-1.5">
+                        <span>Login</span>
+                    </button>
+                    <button onclick="enterApp()"
+                        class="btn-3d btn-shadow-blue animate-pulse-cta w-full bg-[#1B96FF] text-white font-bold text-xl py-3.5 rounded-[1.4rem] border-4 border-white flex items-center justify-center gap-1.5">
+                        <span>Mulai</span>
+                    </button>
+                </div>
+                <p id="opening-user-hint" class="font-nunito font-extrabold text-xs text-white drop-shadow mt-3">
+                    Masuk atau langsung ketuk Mulai ✨
+                </p>
+            </div>
+        </div>
+
+        <!-- Login Modal (Kid/Parent Friendly Profile) -->
+        <div id="login-modal" class="hidden absolute inset-0 z-[60] items-center justify-center bg-slate-900/45 backdrop-blur-sm p-4">
+            <div class="bg-[#FAF3EA] border-4 border-white rounded-[2.2rem] p-5 w-full max-w-[350px] shadow-2xl view-enter">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-2xl font-bold text-slate-900">Masuk / Profil 👋</h2>
+                    <button onclick="closeLoginModal()"
+                        class="btn-3d bg-[#F2E9DD] text-slate-700 font-bold w-9 h-9 rounded-full flex items-center justify-center">
+                        ✕
+                    </button>
+                </div>
+                <p class="font-nunito font-bold text-xs text-slate-500 mb-3">
+                    Ketik nama panggilan anak & pilih teman belajar favoritnya!
+                </p>
+
+                <label for="login-name-input" class="block font-nunito font-extrabold text-xs text-slate-700 mb-1.5">
+                    Nama Panggilan
+                </label>
+                <input id="login-name-input" type="text" maxlength="16" placeholder="Contoh: Budi"
+                    class="w-full bg-white border-2 border-[#E7DAC9] focus:border-[#6698CC] rounded-2xl px-4 py-2.5 font-nunito font-bold text-slate-800 outline-none mb-4" />
+
+                <div class="font-nunito font-extrabold text-xs text-slate-700 mb-2">
+                    Pilih Ikon Karakter
+                </div>
+                <div id="login-avatar-grid" class="grid grid-cols-4 gap-2 mb-5"></div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button onclick="closeLoginModal()"
+                        class="btn-3d btn-shadow-slate bg-[#F2E9DD] text-slate-700 font-bold py-3 rounded-2xl border-2 border-white">
+                        Batal
+                    </button>
+                    <button onclick="saveLoginProfile()"
+                        class="btn-3d btn-shadow-blue bg-[#1B96FF] text-white font-bold py-3 rounded-2xl border-2 border-white">
+                        Masuk & Mulai
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Subtle Phone Speaker Notch (desktop preview only) -->
+        <div class="hidden sm:flex justify-center pt-2 pb-1 bg-[#FAF3EA] relative z-40 shrink-0" aria-hidden="true">
+            <div class="w-24 h-5 bg-[#2A2D34] rounded-full"></div>
+        </div>
+
+        <!-- Compact Persistent Top Bar -->
+        <header class="relative z-40 px-4 pt-2.5 pb-2 shrink-0 bg-[#FAF3EA]">
+            <div class="flex items-center justify-between gap-2">
+                <!-- Left: Back / Home -->
+                <button id="top-home-btn" onclick="goHome()"
+                    class="btn-3d bg-[#F2E9DD] hover:bg-[#E7DAC9] text-slate-800 font-bold text-sm w-10 h-10 rounded-full flex items-center justify-center shrink-0">
+                    <span class="text-lg leading-none">‹</span>
+                </button>
+
+                <!-- Center: Brand -->
+                <button onclick="goHome()" class="flex items-center gap-1.5 cursor-pointer min-w-0">
+                    <span class="font-bold text-xl text-slate-800 truncate">
+                        Baca<span class="text-[#F5793B]">Ceria</span>
+                    </span>
+                </button>
+
+                <!-- Right: Star Counter + Sound Settings + Sound Toggle -->
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <div title="Total Bintang" class="bg-[#FFF4D6] border-2 border-[#FCCA59] text-[#8A5A00] font-extrabold text-xs px-2.5 py-1.5 rounded-full flex items-center gap-1">
+                        <span>⭐</span>
+                        <span id="total-stars-count">0</span>
+                    </div>
+                    <button id="btn-voice-settings" onclick="openVoiceModal()" title="Pengaturan Suara"
+                        class="btn-3d bg-[#F2E9DD] hover:bg-[#E7DAC9] text-base w-9 h-9 rounded-full flex items-center justify-center">
+                        <span>⚙️</span>
+                    </button>
+                    <button id="btn-sound-toggle" onclick="toggleSound()" title="Suara / Bisu"
+                        class="btn-3d bg-[#F2E9DD] hover:bg-[#E7DAC9] text-base w-9 h-9 rounded-full flex items-center justify-center">
+                        <span id="sound-icon">🔊</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Scrollable Dynamic Container -->
+        <main id="app-root" class="mobile-scroll relative z-10 px-4 pt-1 pb-6 bg-[#FAF3EA]">
+            <!-- Konten dirender oleh script.js -->
+        </main>
+
+    </div>
+
+    <!-- Subtle Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[160] bg-slate-800 text-white font-bold text-sm px-5 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
+        Pesan
+    </div>
+
+    <!-- Voice-Over Settings Modal -->
+    <div id="voice-modal" class="fixed inset-0 z-[170] bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-white border-4 border-white rounded-[2rem] shadow-2xl w-full max-w-md p-5 sm:p-6 view-enter">
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2">
+                    <span class="text-2xl">🗣️</span>
+                    <h3 class="text-xl font-bold text-slate-800">Pengaturan Suara</h3>
+                </div>
+                <button onclick="closeVoiceModal()" class="btn-3d bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold w-9 h-9 rounded-xl flex items-center justify-center">✕</button>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Select Voice -->
+                <div>
+                    <label class="block text-sm font-nunito font-extrabold text-slate-600 mb-1.5">Pilih Suara Bahasa Indonesia</label>
+                    <select id="voice-select" onchange="setPreferredVoice(this.value)"
+                        class="w-full bg-slate-50 border-2 border-slate-200 rounded-2xl px-3.5 py-2.5 font-nunito font-bold text-slate-700 text-sm focus:outline-none focus:border-sky-400">
+                        <option value="">Otomatis (Indonesia Terbaik)</option>
+                    </select>
+                    <p id="voice-status-hint" class="text-xs font-nunito font-bold text-slate-400 mt-1"></p>
+                </div>
+
+                <!-- Tempo Toggle -->
+                <div>
+                    <label class="block text-sm font-nunito font-extrabold text-slate-600 mb-1.5">Tempo Baca</label>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button id="tempo-slow-btn" onclick="setVoiceTempo('slow')"
+                            class="btn-3d border-2 rounded-2xl py-2.5 px-3 font-bold text-sm">
+                            🐢 Pelan (0.64x)
+                        </button>
+                        <button id="tempo-normal-btn" onclick="setVoiceTempo('normal')"
+                            class="btn-3d border-2 rounded-2xl py-2.5 px-3 font-bold text-sm">
+                            🐰 Normal (0.78x)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Test Voice Button -->
+                <div class="pt-1">
+                    <button onclick="testIndonesianVoice(this)"
+                        class="btn-3d btn-shadow-amber w-full bg-amber-400 text-slate-900 font-bold text-base py-3 rounded-2xl border-2 border-white flex items-center justify-center gap-2">
+                        <span>🔊</span> Tes Suara: C - A = CA
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- File JavaScript Terpisah -->
+    <script src="script.js"></script>
+</body>
+</html>
