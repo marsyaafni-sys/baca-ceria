@@ -754,10 +754,10 @@ const DATA = {
         id: 'kalimat',
         name: 'Kalimat',
         desc: 'Kuis seru menyusun & melengkapi kalimat sederhana!',
-        cardBg: '#E36888',
+        cardBg: '#D96F96',
         pillBg: '#FDE0EB',
-        pillText: '#872844',
-        color: 'from-[#E36888] to-[#F296BD]',
+        pillText: '#71334B',
+        color: 'from-[#D96F96] to-[#F296BD]',
         shadow: 'btn-shadow-pink',
         bgSoft: 'bg-[#FDF0F5]',
         borderSoft: 'border-[#F49AA2]',
@@ -1113,6 +1113,15 @@ function goHome() {
     render();
 }
 
+function exitActivity() {
+    playPop();
+    cancelSpellingAnimation();
+    state.view = state.categoryId === 'kalimat' ? 'home' : 'subchapters';
+    state.answered = false;
+    state.selectedTiles = [];
+    render();
+}
+
 function enterApp() {
     playWelcomeJingle();
     spawnConfetti(22);
@@ -1251,7 +1260,7 @@ function checkArrangeAnswer() {
 function showQuizFeedback(isCorrect, explanation) {
     const box = document.getElementById('quiz-feedback');
     if (!box) return;
-    box.className = `mt-5 p-4 rounded-3xl border-4 text-center view-enter ${
+    box.className = `quiz-feedback-card mt-5 p-4 rounded-3xl border-4 text-center view-enter ${
         isCorrect
             ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
             : 'bg-rose-50 border-rose-300 text-rose-800'
@@ -1260,7 +1269,7 @@ function showQuizFeedback(isCorrect, explanation) {
         <div class="text-2xl font-bold mb-1">${isCorrect ? '🎉 Hebat! Jawabanmu Benar!' : '💪 Yuk Belajar Lagi!'}</div>
         <p class="font-nunito font-bold text-sm sm:text-base mb-3">${explanation}</p>
         <button onclick="nextQuestion()"
-            class="btn-3d ${isCorrect ? 'bg-emerald-500 btn-shadow-green' : 'bg-amber-500 btn-shadow-amber'} text-white font-bold text-base sm:text-lg px-7 py-2.5 rounded-2xl border-2 border-white">
+            class="btn-3d quiz-next-button ${isCorrect ? 'bg-emerald-500 btn-shadow-green' : 'bg-amber-500 btn-shadow-amber'} text-white font-bold text-base sm:text-lg px-7 py-2.5 rounded-2xl border-2 border-white">
             ${state.quizIndex < state.quizQuestions.length - 1 ? 'Soal Berikutnya →' : 'Lihat Hasil Kuis 🏆'}
         </button>
     `;
@@ -1293,6 +1302,8 @@ function finishQuiz() {
 function render() {
     const root = document.getElementById('app-root');
     const homeBtn = document.getElementById('top-home-btn');
+    const shell = document.querySelector('.mobile-shell');
+    if (shell) shell.classList.toggle('session-screen', state.view === 'lesson' || state.view === 'quiz');
     if (homeBtn) homeBtn.classList.toggle('invisible', state.view === 'home');
 
     if (state.view === 'home') renderHome(root);
@@ -1312,8 +1323,9 @@ function renderHome(root) {
         : 'Pilih kategori belajar';
     root.innerHTML = `
         <div class="view-enter flex flex-col">
-            <div class="mb-3 px-0.5 flex items-center justify-between gap-2">
+            <div class="home-intro mb-4 px-0.5 flex items-center justify-between gap-2">
                 <div>
+                    <span class="home-eyebrow">RUANG BELAJAR CERIA</span>
                     <h1 class="text-2xl font-bold text-slate-900 leading-tight">
                         ${greeting}
                     </h1>
@@ -1352,8 +1364,11 @@ function renderHome(root) {
                                     </span>
                                     ${pct === 100 ? `<span class="bg-yellow-300 text-slate-900 text-[10px] font-extrabold px-2 py-0.5 rounded-full">Selesai!</span>` : ''}
                                 </div>
+                                <div class="home-progress-track" role="progressbar" aria-label="Progres ${c.name}" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100">
+                                    <span class="home-progress-fill" style="width: ${pct}%"></span>
+                                </div>
                             </div>
-                            <div class="-mb-2 -mr-1 shrink-0 pointer-events-none">
+                            <div class="category-mascot -mb-2 -mr-1 shrink-0 pointer-events-none">
                                 ${CATEGORY_MASCOTS[c.id]}
                             </div>
                         </button>
@@ -1427,6 +1442,13 @@ function renderLesson(root) {
     const sub = cat.subChapters[state.subIndex];
     const cards = getLessonCards();
     const card = cards[state.cardIndex];
+    const progressPct = Math.round(((state.cardIndex + 1) / cards.length) * 100);
+    const totalStars = Object.values(progress.stars).reduce((sum, stars) => sum + stars, 0);
+    const lessonHint = cat.id === 'alfabet'
+        ? 'Dengarkan bunyi huruf, lalu kenali gambar dan katanya.'
+        : cat.id === 'suku_kata'
+            ? 'Amati cara suku kata disusun, lalu ucapkan perlahan.'
+            : 'Amati gambar dan baca kata dengan suara lantang.';
     let cardHTML = '';
 
     if (cat.id === 'alfabet') {
@@ -1593,38 +1615,46 @@ function renderLesson(root) {
     }
 
     root.innerHTML = `
-        <div class="view-enter max-w-2xl mx-auto">
-            <div class="flex items-center justify-between mb-4">
-                <button onclick="openCategory('${cat.id}')"
-                    class="btn-3d btn-shadow-slate bg-white text-slate-700 font-bold px-4 py-2 rounded-2xl border-2 border-slate-100">
-                    ← Daftar Sub-bab
-                </button>
-                <div class="bg-white/90 px-4 py-1.5 rounded-full font-nunito font-extrabold text-sm text-slate-600 border-2 border-white">
-                    Kartu ${state.cardIndex + 1} / ${cards.length}
+        <div class="activity-page lesson-page view-enter">
+            <div class="activity-topbar">
+                <button onclick="exitActivity()" aria-label="Keluar dari belajar" class="activity-close">×</button>
+                <div class="activity-progress">
+                    <div class="activity-progress-copy">
+                        <span>${cat.name} · ${sub.title}</span>
+                        <span>Kartu ${state.cardIndex + 1} / ${cards.length}</span>
+                    </div>
+                    <div class="activity-progress-track" role="progressbar" aria-label="Progres belajar" aria-valuenow="${progressPct}" aria-valuemin="0" aria-valuemax="100">
+                        <span class="activity-progress-fill" style="width: ${progressPct}%; background: ${cat.cardBg}"></span>
+                    </div>
                 </div>
+                <div class="activity-score" aria-label="${totalStars} bintang terkumpul">⭐ <span>${totalStars}</span></div>
             </div>
 
-            <div class="bg-white border-4 ${cat.borderSoft} rounded-[2.2rem] p-6 sm:p-9 shadow-xl text-center">
-                <div class="text-sm font-nunito font-extrabold uppercase ${cat.textAccent} mb-2">
-                    ${cat.name} • ${sub.title}
+            <section class="lesson-panel">
+                <div class="lesson-heading">
+                    <span class="lesson-eyebrow">BELAJAR HARI INI</span>
+                    <h1>${sub.title}</h1>
+                    <p>${lessonHint}</p>
                 </div>
-                ${cardHTML}
-            </div>
+                <div class="lesson-stage text-center">
+                    ${cardHTML}
+                </div>
+            </section>
 
-            <div class="flex items-center justify-between gap-3 mt-5">
+            <div class="lesson-navigation">
                 <button onclick="changeCard(-1)" ${state.cardIndex === 0 ? 'disabled' : ''}
-                    class="btn-3d btn-shadow-slate bg-white disabled:opacity-40 text-slate-700 font-bold text-base sm:text-lg px-5 py-3 rounded-2xl border-2 border-slate-100">
-                    ← Sebelumnya
+                    class="btn-3d lesson-nav-button disabled:opacity-40">
+                    ← Kembali
                 </button>
                 <button onclick="changeCard(1)" ${state.cardIndex === cards.length - 1 ? 'disabled' : ''}
-                    class="btn-3d btn-shadow-slate bg-white disabled:opacity-40 text-slate-700 font-bold text-base sm:text-lg px-5 py-3 rounded-2xl border-2 border-slate-100">
-                    Berikutnya →
+                    class="btn-3d lesson-nav-button lesson-nav-next disabled:opacity-40">
+                    Lanjut →
                 </button>
             </div>
 
             <button onclick="startQuiz()"
-                class="btn-3d ${cat.shadow} mt-5 w-full bg-gradient-to-r ${cat.color} text-white font-bold text-xl py-4 rounded-3xl border-4 border-white">
-                🎮 Mulai Kuis 10 Soal!
+                class="btn-3d ${cat.shadow} lesson-start w-full bg-gradient-to-r ${cat.color} text-white font-bold text-lg py-3.5 rounded-3xl border-4 border-white">
+                🎮 Latihan soal
             </button>
         </div>
     `;
@@ -1633,18 +1663,23 @@ function renderLesson(root) {
 function renderQuiz(root = document.getElementById('app-root')) {
     const cat = DATA[state.categoryId];
     const q = state.quizQuestions[state.quizIndex];
-    const progressPct = Math.round(((state.quizIndex) / state.quizQuestions.length) * 100);
+    const progressPct = Math.round(((state.quizIndex + 1) / state.quizQuestions.length) * 100);
     const titleText = cat.id === 'kalimat' ? 'Kuis Kalimat (10 Soal)' : `${cat.name} • ${cat.subChapters[state.subIndex].title}`;
+    const totalStars = Object.values(progress.stars).reduce((sum, stars) => sum + stars, 0);
+    const instruction = q.type === 'arrange'
+        ? 'Ketuk kata atau huruf untuk menyusunnya, lalu periksa jawabanmu.'
+        : 'Pilih satu jawaban yang paling tepat untuk melanjutkan.';
 
     let interactionHTML = '';
     if (q.type === 'mcq') {
         interactionHTML = `
-            <div class="grid grid-cols-1 ${q.options[0].length <= 16 ? 'sm:grid-cols-2' : ''} gap-3 mt-5">
-                ${q.options.map(opt => `
+            <div class="quiz-choices grid grid-cols-1 ${q.options[0].length <= 16 ? 'sm:grid-cols-2' : ''} gap-3 mt-5">
+                ${q.options.map((opt, index) => `
                     <button data-opt="${opt.replace(/"/g, '&quot;')}"
                         onclick='answerMCQ(${JSON.stringify(opt)}, this)'
-                        class="btn-3d btn-shadow-slate bg-white hover:bg-sky-50 text-slate-800 font-bold text-lg sm:text-xl py-3.5 px-5 rounded-2xl border-4 border-slate-200 text-center">
-                        ${opt}
+                        class="btn-3d quiz-choice bg-white hover:bg-sky-50 text-slate-800 font-bold text-lg sm:text-xl py-3.5 px-5 rounded-2xl border-4 border-slate-200 text-center">
+                        <span class="quiz-choice-letter">${String.fromCharCode(65 + index)}</span>
+                        <span class="quiz-choice-text">${opt}</span>
                     </button>
                 `).join('')}
             </div>
@@ -1652,7 +1687,7 @@ function renderQuiz(root = document.getElementById('app-root')) {
     } else if (q.type === 'arrange') {
         const chosenWords = state.selectedTiles.map((tIdx) => `
             <button onclick="toggleTile(${tIdx})"
-                class="btn-3d bg-indigo-500 text-white font-bold text-base sm:text-lg px-4 py-2 rounded-2xl border-2 border-indigo-300 shadow">
+                class="btn-3d quiz-selected-tile text-white font-bold text-base sm:text-lg px-4 py-2 rounded-2xl border-2 shadow">
                 ${q.tiles[tIdx]}
             </button>
         `).join('');
@@ -1661,21 +1696,21 @@ function renderQuiz(root = document.getElementById('app-root')) {
             const used = state.selectedTiles.includes(idx);
             return `
                 <button onclick="toggleTile(${idx})" ${used || state.answered ? 'disabled' : ''}
-                    class="btn-3d ${used ? 'opacity-25 scale-95' : 'bg-white hover:bg-amber-50 border-slate-200 btn-shadow-slate'} text-slate-800 font-bold text-base sm:text-lg px-4 py-2.5 rounded-2xl border-4">
+                    class="btn-3d quiz-tile ${used ? 'opacity-25 scale-95' : 'bg-white hover:bg-amber-50 border-slate-200 btn-shadow-slate'} text-slate-800 font-bold text-base sm:text-lg px-4 py-2.5 rounded-2xl border-4">
                     ${tile}
                 </button>
             `;
         }).join('');
 
         interactionHTML = `
-            <div class="mt-5">
-                <div class="min-h-[68px] bg-slate-50 border-4 border-dashed border-indigo-200 rounded-3xl p-3 flex flex-wrap items-center justify-center gap-2 mb-4">
+            <div class="quiz-arrange mt-5">
+                <div class="quiz-arrange-slot min-h-[68px] border-4 border-dashed rounded-3xl p-3 flex flex-wrap items-center justify-center gap-2 mb-4">
                     ${chosenWords || '<span class="font-nunito font-bold text-slate-400 text-sm">Ketuk kata/huruf di bawah untuk menyusun...</span>'}
                 </div>
-                <div class="flex flex-wrap items-center justify-center gap-2.5 mb-5">
+                <div class="quiz-tile-bank flex flex-wrap items-center justify-center gap-2.5 mb-5">
                     ${poolWords}
                 </div>
-                <div class="flex items-center justify-center gap-3">
+                <div class="quiz-arrange-actions flex items-center justify-center gap-3">
                     <button onclick="clearTiles()" ${state.answered ? 'disabled' : ''}
                         class="btn-3d btn-shadow-slate bg-slate-200 text-slate-700 font-bold px-5 py-2.5 rounded-2xl border-2 border-white disabled:opacity-40">
                         🔄 Ulang
@@ -1690,33 +1725,37 @@ function renderQuiz(root = document.getElementById('app-root')) {
     }
 
     root.innerHTML = `
-        <div class="view-enter max-w-2xl mx-auto">
-            <div class="bg-white/90 border-4 border-white rounded-3xl p-3.5 shadow-md mb-4">
-                <div class="flex items-center justify-between text-sm font-nunito font-extrabold text-slate-600 mb-2">
-                    <span>${titleText}</span>
-                    <span>Soal ${state.quizIndex + 1} / ${state.quizQuestions.length}</span>
+        <div class="activity-page quiz-page view-enter">
+            <div class="activity-topbar">
+                <button onclick="exitActivity()" aria-label="Keluar dari kuis" class="activity-close">×</button>
+                <div class="activity-progress">
+                    <div class="activity-progress-copy">
+                        <span>${titleText}</span>
+                        <span>${state.quizIndex + 1} / ${state.quizQuestions.length}</span>
+                    </div>
+                    <div class="activity-progress-track" role="progressbar" aria-label="Progres kuis" aria-valuenow="${progressPct}" aria-valuemin="0" aria-valuemax="100">
+                        <span class="activity-progress-fill" style="width: ${progressPct}%; background: ${cat.cardBg}"></span>
+                    </div>
                 </div>
-                <div class="w-full h-3.5 bg-slate-200 rounded-full overflow-hidden">
-                    <div class="h-full bg-gradient-to-r ${cat.color} rounded-full transition-all duration-300" style="width: ${progressPct}%"></div>
-                </div>
+                <div class="activity-score" aria-label="${totalStars} bintang terkumpul">⭐ <span>${totalStars}</span></div>
             </div>
 
-            <div class="bg-white border-4 ${cat.borderSoft} rounded-[2.2rem] p-5 sm:p-8 shadow-xl text-center">
-                <span class="inline-block ${cat.bgSoft} ${cat.textAccent} font-nunito font-extrabold text-xs uppercase px-3 py-1 rounded-full mb-3">
-                    ${q.badge}
-                </span>
-                <div class="text-6xl sm:text-7xl mb-3">${q.emoji}</div>
-                <h3 class="text-2xl sm:text-3xl font-bold text-slate-800 leading-snug mb-3">${q.prompt}</h3>
-
-                <button onclick='speakText(${JSON.stringify(q.audioText)}, this, 0.85)'
-                    class="btn-3d btn-shadow-amber bg-amber-400 text-slate-900 font-bold text-sm sm:text-base px-5 py-2 rounded-2xl border-2 border-white inline-flex items-center gap-1.5">
-                    <span>🔊</span> Dengarkan Suara
-                </button>
-
-                ${interactionHTML}
-
-                <div id="quiz-feedback"></div>
-            </div>
+            <section class="quiz-panel" aria-labelledby="quiz-question-title">
+                <div class="quiz-prompt">
+                    <span class="quiz-badge ${cat.bgSoft} ${cat.textAccent}">${q.badge}</span>
+                    <h1 id="quiz-question-title">${q.prompt}</h1>
+                    <p class="quiz-instruction">${instruction}</p>
+                    <div class="quiz-illustration" aria-hidden="true">${q.emoji}</div>
+                    <button onclick='speakText(${JSON.stringify(q.audioText)}, this, 0.85)'
+                        class="btn-3d quiz-audio-button">
+                        <span>🔊</span> Dengarkan soal
+                    </button>
+                </div>
+                <div class="quiz-answer-area">
+                    ${interactionHTML}
+                </div>
+                <div id="quiz-feedback" aria-live="polite"></div>
+            </section>
         </div>
     `;
 }

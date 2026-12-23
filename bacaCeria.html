@@ -32,7 +32,7 @@
 
         <!-- Opening / Splash Screen Overlay (Whimsical Pastel Forest Style) -->
         <div id="opening-screen"
-            class="absolute inset-0 z-50 flex flex-col items-center justify-between px-6 py-8 text-center bg-gradient-to-b from-[#BDEEFF] via-[#DDF6FF] to-[#8BE25B] transition-all duration-500 ease-out overflow-hidden">
+            class="absolute inset-0 z-50 flex flex-col items-center justify-center px-6 py-8 text-center bg-gradient-to-b from-[#BDEEFF] via-[#DDF6FF] to-[#8BE25B] transition-all duration-500 ease-out overflow-hidden">
 
             <!-- Pastel Forest & Meadow SVG Backdrop -->
             <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -88,16 +88,8 @@
                 </g>
             </svg>
 
-            <!-- Top Badge -->
-            <div class="relative z-10 mt-2">
-                <div class="inline-flex items-center gap-1.5 bg-white/95 px-4 py-1.5 rounded-full border-2 border-white shadow-md">
-                    <span>🌈</span>
-                    <span class="font-nunito font-extrabold text-xs text-indigo-600 uppercase tracking-wider">Aplikasi PAUD 3–7 Tahun</span>
-                </div>
-            </div>
-
             <!-- Center Doodle Animal Squad & Title -->
-            <div class="relative z-10 flex flex-col items-center">
+            <div class="opening-hero z-10 flex flex-col items-center">
                 <!-- Mihua-Style Doodle Squad -->
                 <div class="relative w-64 h-48 mb-2" aria-hidden="true">
                     <!-- Top-Center: Yellow Cat/Shiba leaping high -->
@@ -196,7 +188,7 @@
             </div>
 
             <!-- Bottom Login & Start Buttons -->
-            <div class="relative z-10 w-full max-w-[330px] mb-2">
+            <div class="opening-actions absolute bottom-8 left-1/2 z-10 w-full max-w-[330px] -translate-x-1/2">
                 <div class="grid grid-cols-2 gap-3.5">
                     <button onclick="openLoginModal()"
                         class="btn-3d btn-shadow-amber w-full bg-[#FCCA59] text-[#6B4A08] font-bold text-xl py-3.5 rounded-[1.4rem] border-4 border-white flex items-center justify-center gap-1.5">
