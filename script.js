@@ -383,26 +383,97 @@ function toggleSound() {
  * INDONESIAN PHONETICS & SPEECH SYNTHESIS
  */
 const ID_LETTER_PHONETICS = {
-    A: 'a', B: 'be', C: 'ce', D: 'de', E: 'e', F: 'ef', G: 'ge',
-    H: 'ha', I: 'i', J: 'je', K: 'ka', L: 'el', M: 'em', N: 'en',
-    O: 'o', P: 'pe', Q: 'ki', R: 'er', S: 'es', T: 'te', U: 'u',
-    V: 've', W: 'we', X: 'eks', Y: 'ye', Z: 'zet'
+  A: "a",
+  B: "be",
+  C: "ce",
+  D: "de",
+  E: "e",
+  F: "ef",
+  G: "ge",
+  H: "ha",
+  I: "i",
+  J: "je",
+  K: "ka",
+  L: "el",
+  M: "em",
+  N: "en",
+  O: "o",
+  P: "pe",
+  Q: "ki",
+  R: "er",
+  S: "es",
+  T: "te",
+  U: "u",
+  V: "ve",
+  W: "we",
+  X: "eks",
+  Y: "ye",
+  Z: "zet",
 };
 
 const ID_SYLLABLE_PHONETICS = {
-    ba: 'ba', bi: 'bi', bu: 'bu', be: 'be', bo: 'bo',
-    ca: 'ca', ci: 'ci', cu: 'cu', ce: 'ce', co: 'co',
-    da: 'da', di: 'di', du: 'du', de: 'de', do: 'do',
-    ga: 'ga', gi: 'gi', gu: 'gu', ge: 'ge', go: 'go',
-    ka: 'ka', ki: 'ki', ku: 'ku', ke: 'ke', ko: 'ko',
-    la: 'la', li: 'li', lu: 'lu', le: 'le', lo: 'lo',
-    ma: 'ma', mi: 'mi', mu: 'mu', me: 'me', mo: 'mo',
-    na: 'na', ni: 'ni', nu: 'nu', ne: 'ne', no: 'no',
-    pa: 'pa', pi: 'pi', pu: 'pu', pe: 'pe', po: 'po',
-    ra: 'ra', ri: 'ri', ru: 'ru', re: 're', ro: 'ro',
-    sa: 'sa', si: 'si', su: 'su', se: 'se', so: 'so',
-    ta: 'ta', ti: 'ti', tu: 'tu', te: 'te', to: 'to',
-    lah: 'lah', nah: 'nah'
+  ba: "ba",
+  bi: "bi",
+  bu: "bu",
+  be: "be",
+  bo: "bo",
+  ca: "ca",
+  ci: "ci",
+  cu: "cu",
+  ce: "ce",
+  co: "co",
+  da: "da",
+  di: "di",
+  du: "du",
+  de: "de",
+  do: "do",
+  ga: "ga",
+  gi: "gi",
+  gu: "gu",
+  ge: "ge",
+  go: "go",
+  ka: "ka",
+  ki: "ki",
+  ku: "ku",
+  ke: "ke",
+  ko: "ko",
+  la: "la",
+  li: "li",
+  lu: "lu",
+  le: "le",
+  lo: "lo",
+  ma: "ma",
+  mi: "mi",
+  mu: "mu",
+  me: "me",
+  mo: "mo",
+  na: "na",
+  ni: "ni",
+  nu: "nu",
+  ne: "ne",
+  no: "no",
+  pa: "pa",
+  pi: "pi",
+  pu: "pu",
+  pe: "pe",
+  po: "po",
+  ra: "ra",
+  ri: "ri",
+  ru: "ru",
+  re: "re",
+  ro: "ro",
+  sa: "sa",
+  si: "si",
+  su: "su",
+  se: "se",
+  so: "so",
+  ta: "ta",
+  ti: "ti",
+  tu: "tu",
+  te: "te",
+  to: "to",
+  lah: "lah",
+  nah: "nah",
 };
 
 function getLetterPhonetic(letter) {
@@ -499,33 +570,35 @@ function updateTempoButtons() {
 }
 
 function openSettingsModal() {
-    playPop();
-    refreshVoices();
-    updateTempoButtons();
-    const m = document.getElementById('settings-modal');
-    if (m) {
-        m.classList.remove('hidden');
-        m.classList.add('flex');
-    }
+  playPop();
+  refreshVoices();
+  updateTempoButtons();
+  const m = document.getElementById("settings-modal");
+  if (m) {
+    m.classList.remove("hidden");
+    m.classList.add("flex");
+  }
 }
 
 function closeSettingsModal() {
-    playPop();
-    const m = document.getElementById('settings-modal');
-    if (m) {
-        m.classList.add('hidden');
-        m.classList.remove('flex');
-    }
+  playPop();
+  const m = document.getElementById("settings-modal");
+  if (m) {
+    m.classList.add("hidden");
+    m.classList.remove("flex");
+  }
 }
 
 function resetLearningProgress() {
-    const confirmed = window.confirm('Yakin ingin menghapus semua bintang dan capaian belajar? Progres yang dihapus tidak dapat dikembalikan.');
-    if (!confirmed) return;
+  const confirmed = window.confirm(
+    "Yakin ingin menghapus semua bintang dan capaian belajar? Progres yang dihapus tidak dapat dikembalikan.",
+  );
+  if (!confirmed) return;
 
-    progress = { stars: {} };
-    saveProgress();
-    render();
-    showToast('Progres belajar berhasil direset.');
+  progress = { stars: {} };
+  saveProgress();
+  render();
+  showToast("Progres belajar berhasil direset.");
 }
 
 function getEffectiveRate(baseRate) {
@@ -755,6 +828,10 @@ const DATA = {
           { word: "ga", parts: ["ga"], example: "Gajah", emoji: "🐘" },
           { word: "ka", parts: ["ka"], example: "Kaki", emoji: "🦶" },
           { word: "gi", parts: ["gi"], example: "Gigi", emoji: "🦷" },
+          { word: "bo", parts: ["bo"], example: "Bola", emoji: "⚽" },
+          { word: "ku", parts: ["ku"], example: "Kuda", emoji: "🐴" },
+          { word: "ma", parts: ["ma"], example: "Mata", emoji: "👀" },
+          { word: "ro", parts: ["ro"], example: "Roti", emoji: "🍞" },
         ],
       },
       {
@@ -767,6 +844,10 @@ const DATA = {
           { word: "mata", parts: ["ma", "ta"], emoji: "👀" },
           { word: "bola", parts: ["bo", "la"], emoji: "⚽" },
           { word: "sapi", parts: ["sa", "pi"], emoji: "🐄" },
+          { word: "topi", parts: ["to", "pi"], emoji: "🧢" },
+          { word: "kuda", parts: ["ku", "da"], emoji: "🐴" },
+          { word: "roti", parts: ["ro", "ti"], emoji: "🍞" },
+          { word: "gigi", parts: ["gi", "gi"], emoji: "🦷" },
         ],
       },
       {
@@ -779,6 +860,10 @@ const DATA = {
           { word: "boneka", parts: ["bo", "ne", "ka"], emoji: "🧸" },
           { word: "celana", parts: ["ce", "la", "na"], emoji: "👖" },
           { word: "kereta", parts: ["ke", "re", "ta"], emoji: "🚂" },
+          { word: "sepatu", parts: ["se", "pa", "tu"], emoji: "👟" },
+          { word: "kamera", parts: ["ka", "me", "ra"], emoji: "📷" },
+          { word: "kelapa", parts: ["ke", "la", "pa"], emoji: "🥥" },
+          { word: "kemeja", parts: ["ke", "me", "ja"], emoji: "👔" },
         ],
       },
     ],
@@ -874,69 +959,6 @@ const DATA = {
     bgSoft: "bg-[#FDF0F5]",
     borderSoft: "border-[#F49AA2]",
     textAccent: "text-[#A63A59]",
-    subChapters: [
-      {
-        title: "1 Suku Kata",
-        subtitle: "BA, CA, DA, GA, KA...",
-        items: [
-          { word: "ba", parts: ["ba"], example: "Baju", emoji: "👕" },
-          { word: "ca", parts: ["ca"], example: "Cabe", emoji: "🌶️" },
-          { word: "da", parts: ["da"], example: "Dadu", emoji: "🎲" },
-          { word: "ga", parts: ["ga"], example: "Gajah", emoji: "🐘" },
-          { word: "ka", parts: ["ka"], example: "Kaki", emoji: "🦶" },
-          { word: "gi", parts: ["gi"], example: "Gigi", emoji: "🦷" },
-          { word: "bo", parts: ["bo"], example: "Bola", emoji: "⚽" },
-          { word: "ku", parts: ["ku"], example: "Kuda", emoji: "🐴" },
-          { word: "ma", parts: ["ma"], example: "Mata", emoji: "👀" },
-          { word: "ro", parts: ["ro"], example: "Roti", emoji: "🍞" },
-        ],
-      },
-      {
-        title: "2 Suku Kata",
-        subtitle: "ba-ru, ru-sa, bu-ku...",
-        items: [
-          { word: "baru", parts: ["ba", "ru"], emoji: "✨" },
-          { word: "rusa", parts: ["ru", "sa"], emoji: "🦌" },
-          { word: "buku", parts: ["bu", "ku"], emoji: "📚" },
-          { word: "mata", parts: ["ma", "ta"], emoji: "👀" },
-          { word: "bola", parts: ["bo", "la"], emoji: "⚽" },
-          { word: "sapi", parts: ["sa", "pi"], emoji: "🐄" },
-          { word: "topi", parts: ["to", "pi"], emoji: "🧢" },
-          { word: "kuda", parts: ["ku", "da"], emoji: "🐴" },
-          { word: "roti", parts: ["ro", "ti"], emoji: "🍞" },
-          { word: "gigi", parts: ["gi", "gi"], emoji: "🦷" },
-        ],
-      },
-      {
-        title: "3 Suku Kata",
-        subtitle: "se-pe-da, pe-pa-ya...",
-        items: [
-          { word: "sepeda", parts: ["se", "pe", "da"], emoji: "🚲" },
-          { word: "pepaya", parts: ["pe", "pa", "ya"], emoji: "🍈" },
-          { word: "gurita", parts: ["gu", "ri", "ta"], emoji: "🐙" },
-          { word: "boneka", parts: ["bo", "ne", "ka"], emoji: "🧸" },
-          { word: "celana", parts: ["ce", "la", "na"], emoji: "👖" },
-          { word: "kereta", parts: ["ke", "re", "ta"], emoji: "🚂" },
-          { word: "sepatu", parts: ["se", "pa", "tu"], emoji: "👟" },
-          { word: "kamera", parts: ["ka", "me", "ra"], emoji: "📷" },
-          { word: "kelapa", parts: ["ke", "la", "pa"], emoji: "🥥" },
-          { word: "kemeja", parts: ["ke", "me", "ja"], emoji: "👔" },
-        ],
-      },
-    ],
-  },
-  kalimat: {
-    id: "kalimat",
-    name: "Kalimat",
-    desc: "Kuis seru menyusun & melengkapi kalimat sederhana!",
-    cardBg: "#D96F96",
-    pillBg: "#FDE0EB",
-    pillText: "#71334B",
-    color: "from-[#D96F96] to-[#F296BD]",
-    shadow: "btn-shadow-pink",
-    bgSoft: "bg-[#FDF0F5]",
-    borderSoft: "border-[#F49AA2]",
-    textAccent: "text-[#A63A59]",
     subChapters: [],
   },
 };
@@ -963,42 +985,42 @@ function buildAlfabetQuiz(subIdx) {
     const info = LETTER_BANK[target];
     const mode = i % 3;
 
-        if (mode === 0) {
-            qs.push({
-                type: 'mcq',
-                badge: 'Kenali Huruf',
-                prompt: `Mana huruf "${target} ${target.toLowerCase()}"?`,
-                audioText: `Huruf ${target}`,
-                emoji: info.emoji,
-                options: makeOptions(target),
-                answer: target,
-                explanation: `Ini adalah huruf ${target} ${target.toLowerCase()} seperti pada kata ${info.word}.`
-            });
-        } else if (mode === 1) {
-            qs.push({
-                type: 'mcq',
-                badge: 'Huruf Awal',
-                prompt: `Kata ${info.word} diawali huruf apa?`,
-                audioText: `${info.word}. Diawali huruf apa?`,
-                emoji: info.emoji, 
-                options: makeOptions(target),
-                answer: target,
-                explanation: `${info.word} diawali huruf ${target}.`
-            });
-        } else {
-            qs.push({
-                type: 'mcq',
-                badge: 'Lengkapi Huruf',
-                prompt: `Lengkapi kata: ${info.blank}`,
-                audioText: `Lengkapi kata ${info.word}`,
-                emoji: info.emoji,
-                options: makeOptions(target),
-                answer: target,
-                explanation: `Huruf yang hilang adalah ${target} sehingga menjadi ${info.word}.`
-            });
-        }
+    if (mode === 0) {
+      qs.push({
+        type: "mcq",
+        badge: "Kenali Huruf",
+        prompt: `Mana huruf "${target} ${target.toLowerCase()}"?`,
+        audioText: `Huruf ${target}`,
+        emoji: info.emoji,
+        options: makeOptions(target),
+        answer: target,
+        explanation: `Ini adalah huruf ${target} ${target.toLowerCase()} seperti pada kata ${info.word}.`,
+      });
+    } else if (mode === 1) {
+      qs.push({
+        type: "mcq",
+        badge: "Huruf Awal",
+        prompt: `Kata ${info.word} diawali huruf apa?`,
+        audioText: `${info.word}. Diawali huruf apa?`,
+        emoji: info.emoji,
+        options: makeOptions(target),
+        answer: target,
+        explanation: `${info.word} diawali huruf ${target}.`,
+      });
+    } else {
+      qs.push({
+        type: "mcq",
+        badge: "Lengkapi Huruf",
+        prompt: `Lengkapi kata: ${info.blank}`,
+        audioText: `Lengkapi kata ${info.word}`,
+        emoji: info.emoji,
+        options: makeOptions(target),
+        answer: target,
+        explanation: `Huruf yang hilang adalah ${target} sehingga menjadi ${info.word}.`,
+      });
     }
-    return qs;
+  }
+  return qs;
 }
 
 function buildSukuKataQuiz(subIdx) {
@@ -1953,11 +1975,10 @@ function renderQuiz(root = document.getElementById("app-root")) {
             <div class="quiz-choices grid grid-cols-1 ${q.options[0].length <= 16 ? "sm:grid-cols-2" : ""} gap-3 mt-5">
                 ${q.options
                   .map(
-                    (opt, index) => `
+                    (opt) => `
                     <button data-opt="${opt.replace(/"/g, "&quot;")}"
                         onclick='answerMCQ(${JSON.stringify(opt)}, this)'
                         class="btn-3d quiz-choice bg-white hover:bg-sky-50 text-slate-800 font-bold text-lg sm:text-xl py-3.5 px-5 rounded-2xl border-4 border-slate-200 text-center">
-                        <span class="quiz-choice-letter">${String.fromCharCode(65 + index)}</span>
                         <span class="quiz-choice-text">${opt}</span>
                     </button>
                 `,
@@ -2186,24 +2207,24 @@ window.onload = function () {
   updateOpeningGreeting();
   renderLoginAvatars();
 
-    const nameInput = document.getElementById('login-name-input');
-    if (nameInput) {
-        nameInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') saveLoginProfile();
-        });
-    }
-    const loginModal = document.getElementById('login-modal');
-    if (loginModal) {
-        loginModal.addEventListener('click', (e) => {
-            if (e.target === loginModal) closeLoginModal();
-        });
-    }
-    const settingsModal = document.getElementById('settings-modal');
-    if (settingsModal) {
-        settingsModal.addEventListener('click', (e) => {
-            if (e.target === settingsModal) closeSettingsModal();
-        });
-    }
+  const nameInput = document.getElementById("login-name-input");
+  if (nameInput) {
+    nameInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") saveLoginProfile();
+    });
+  }
+  const loginModal = document.getElementById("login-modal");
+  if (loginModal) {
+    loginModal.addEventListener("click", (e) => {
+      if (e.target === loginModal) closeLoginModal();
+    });
+  }
+  const settingsModal = document.getElementById("settings-modal");
+  if (settingsModal) {
+    settingsModal.addEventListener("click", (e) => {
+      if (e.target === settingsModal) closeSettingsModal();
+    });
+  }
 
   render();
 };
