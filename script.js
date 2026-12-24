@@ -80,6 +80,7 @@ let voiceTempo = "slow";
 let preferredVoiceURI = "";
 let audioCtx = null;
 let spellingRunId = 0;
+let tileDrag = null;
 
 const state = {
   view: "home",
@@ -752,7 +753,7 @@ const LETTER_BANK = {
   N: { word: "Nanas", emoji: "🍍", blank: "_anas" },
   O: { word: "Obor", emoji: "🔥", blank: "_bor" },
   P: { word: "Pisang", emoji: "🍌", blank: "_isang" },
-  Q: { word: "Quran", emoji: "📖", blank: "_uran" },
+  Q: { word: "Qur'an", emoji: "📖", blank: "_uran" },
   R: { word: "Rusa", emoji: "🦌", blank: "_usa" },
   S: { word: "Sapi", emoji: "🐄", blank: "_api" },
   T: { word: "Topi", emoji: "🧢", blank: "_opi" },
@@ -855,7 +856,7 @@ const DATA = {
         subtitle: "se-pe-da, pe-pa-ya...",
         items: [
           { word: "sepeda", parts: ["se", "pe", "da"], emoji: "🚲" },
-          { word: "pepaya", parts: ["pe", "pa", "ya"], emoji: "🍈" },
+          { word: "polisi", parts: ["po", "li", "si"], emoji: "👮" },
           { word: "gurita", parts: ["gu", "ri", "ta"], emoji: "🐙" },
           { word: "boneka", parts: ["bo", "ne", "ka"], emoji: "🧸" },
           { word: "celana", parts: ["ce", "la", "na"], emoji: "👖" },
@@ -1470,6 +1471,99 @@ function toggleTile(tileIdx) {
   renderQuiz();
 }
 
+function beginTileDrag(tileIdx, source, event) {
+  if (state.answered || event.button !== 0) return;
+  tileDrag = {
+    tileIdx,
+    source,
+    pointerId: event.pointerId,
+    startX: event.clientX,
+    startY: event.clientY,
+    moved: false,
+  };
+  event.currentTarget.setPointerCapture(event.pointerId);
+}
+
+function moveTileDrag(event) {
+  if (!tileDrag || event.pointerId !== tileDrag.pointerId) return;
+  if (
+    Math.hypot(event.clientX - tileDrag.startX, event.clientY - tileDrag.startY) >
+    8
+  ) {
+    tileDrag.moved = true;
+    event.currentTarget.classList.add("is-dragging");
+  }
+}
+
+function finishTileDrag(event) {
+  if (!tileDrag || event.pointerId !== tileDrag.pointerId) return;
+  const drag = tileDrag;
+  tileDrag = null;
+  event.currentTarget.classList.remove("is-dragging");
+  if (!drag.moved) return;
+
+  const target = document.elementFromPoint(event.clientX, event.clientY);
+  const slot = target && target.closest(".quiz-arrange-slot");
+  const bank = target && target.closest(".quiz-tile-bank");
+
+  if (slot && drag.source === "pool") {
+    const insertBefore = target.closest(".quiz-selected-tile");
+    const selected = [...slot.querySelectorAll(".quiz-selected-tile")];
+    const targetIndex = insertBefore
+      ? selected.indexOf(insertBefore)
+      : selected.length;
+    state.selectedTiles.splice(targetIndex, 0, drag.tileIdx);
+    playPop();
+    renderQuiz();
+  } else if (slot && drag.source === "selected") {
+    const fromIndex = state.selectedTiles.indexOf(drag.tileIdx);
+    if (fromIndex < 0) return;
+    const selected = [...slot.querySelectorAll(".quiz-selected-tile")];
+    const targetTile = selected
+      .filter((button) => Number(button.dataset.tileIndex) !== drag.tileIdx)
+      .map((button) => {
+        const rect = button.getBoundingClientRect();
+        return {
+          button,
+          rect,
+          distance: Math.hypot(
+            event.clientX - (rect.left + rect.width / 2),
+            event.clientY - (rect.top + rect.height / 2),
+          ),
+        };
+      })
+      .filter(({ rect, distance }) => distance < Math.max(rect.width, rect.height))
+      .sort((a, b) => a.distance - b.distance)[0];
+    let targetIndex = selected.length;
+    if (targetTile) {
+      targetIndex = Number(targetTile.button.dataset.order);
+      const { left, width } = targetTile.rect;
+      if (event.clientX > left + width / 2) {
+        targetIndex++;
+      }
+    }
+    if (targetIndex > fromIndex) {
+      targetIndex--;
+    }
+    state.selectedTiles.splice(fromIndex, 1);
+    state.selectedTiles.splice(targetIndex, 0, drag.tileIdx);
+    playPop();
+    renderQuiz();
+  } else if (bank && drag.source === "selected") {
+    state.selectedTiles = state.selectedTiles.filter(
+      (idx) => idx !== drag.tileIdx,
+    );
+    playPop();
+    renderQuiz();
+  }
+}
+
+function cancelTileDrag(event) {
+  if (!tileDrag || event.pointerId !== tileDrag.pointerId) return;
+  event.currentTarget.classList.remove("is-dragging");
+  tileDrag = null;
+}
+
 function clearTiles() {
   if (state.answered) return;
   playPop();
@@ -1953,6 +2047,8 @@ function renderLesson(root) {
 function renderQuiz(root = document.getElementById("app-root")) {
   const cat = DATA[state.categoryId];
   const q = state.quizQuestions[state.quizIndex];
+  const supportsDragDrop =
+    q.badge === "Susun Kalimat" || q.badge === "Susun Kata";
   const progressPct = Math.round(
     ((state.quizIndex + 1) / state.quizQuestions.length) * 100,
   );
@@ -1966,7 +2062,9 @@ function renderQuiz(root = document.getElementById("app-root")) {
   );
   const instruction =
     q.type === "arrange"
-      ? "Ketuk kata atau huruf untuk menyusunnya, lalu periksa jawabanmu."
+      ? supportsDragDrop
+        ? "Seret kata ke kotak dan atur urutannya. Kamu juga bisa mengetuk kata."
+        : "Ketuk kata atau huruf untuk menyusunnya, lalu periksa jawabanmu."
       : "Pilih satu jawaban yang paling tepat untuk melanjutkan.";
 
   let interactionHTML = "";
@@ -1989,9 +2087,12 @@ function renderQuiz(root = document.getElementById("app-root")) {
   } else if (q.type === "arrange") {
     const chosenWords = state.selectedTiles
       .map(
-        (tIdx) => `
+        (tIdx, orderIdx) => `
             <button onclick="toggleTile(${tIdx})"
-                class="btn-3d quiz-selected-tile text-white font-bold text-base sm:text-lg px-4 py-2 rounded-2xl border-2 shadow">
+                ${supportsDragDrop && !state.answered ? `onpointerdown="beginTileDrag(${tIdx}, 'selected', event)" onpointermove="moveTileDrag(event)" onpointerup="finishTileDrag(event)" onpointercancel="cancelTileDrag(event)"` : ""}
+                data-order="${orderIdx}"
+                data-tile-index="${tIdx}"
+                class="btn-3d quiz-selected-tile ${supportsDragDrop ? "quiz-draggable-tile" : ""} text-white font-bold text-base sm:text-lg px-4 py-2 rounded-2xl border-2 shadow">
                 ${q.tiles[tIdx]}
             </button>
         `,
@@ -2003,7 +2104,8 @@ function renderQuiz(root = document.getElementById("app-root")) {
         const used = state.selectedTiles.includes(idx);
         return `
                 <button onclick="toggleTile(${idx})" ${used || state.answered ? "disabled" : ""}
-                    class="btn-3d quiz-tile ${used ? "opacity-25 scale-95" : "bg-white hover:bg-amber-50 border-slate-200 btn-shadow-slate"} text-slate-800 font-bold text-base sm:text-lg px-4 py-2.5 rounded-2xl border-4">
+                    ${supportsDragDrop && !used && !state.answered ? `onpointerdown="beginTileDrag(${idx}, 'pool', event)" onpointermove="moveTileDrag(event)" onpointerup="finishTileDrag(event)" onpointercancel="cancelTileDrag(event)"` : ""}
+                    class="btn-3d quiz-tile ${supportsDragDrop && !used ? "quiz-draggable-tile" : ""} ${used ? "opacity-25 scale-95" : "bg-white hover:bg-amber-50 border-slate-200 btn-shadow-slate"} text-slate-800 font-bold text-base sm:text-lg px-4 py-2.5 rounded-2xl border-4">
                     ${tile}
                 </button>
             `;
@@ -2013,16 +2115,18 @@ function renderQuiz(root = document.getElementById("app-root")) {
     interactionHTML = `
             <div class="quiz-arrange mt-5">
                 <div class="quiz-arrange-slot min-h-[68px] border-4 border-dashed rounded-3xl p-3 flex flex-wrap items-center justify-center gap-2 mb-4">
-                    ${chosenWords || '<span class="font-nunito font-bold text-slate-400 text-sm">Ketuk kata/huruf di bawah untuk menyusun...</span>'}
+                    ${chosenWords || `<span class="font-nunito font-bold text-slate-400 text-sm">${supportsDragDrop ? "Seret kata ke sini atau ketuk kata di bawah..." : "Ketuk kata/huruf di bawah untuk menyusun..."}</span>`}
                 </div>
                 <div class="quiz-tile-bank flex flex-wrap items-center justify-center gap-2.5 mb-5">
                     ${poolWords}
                 </div>
                 <div class="quiz-arrange-actions flex items-center justify-center gap-3">
-                    <button onclick="clearTiles()" ${state.answered ? "disabled" : ""}
-                        class="btn-3d btn-shadow-slate bg-slate-200 text-slate-700 font-bold px-5 py-2.5 rounded-2xl border-2 border-white disabled:opacity-40">
-                        Ulang
-                    </button>
+                    ${supportsDragDrop ? "" : `
+                        <button onclick="clearTiles()" ${state.answered ? "disabled" : ""}
+                            class="btn-3d btn-shadow-slate bg-slate-200 text-slate-700 font-bold px-5 py-2.5 rounded-2xl border-2 border-white disabled:opacity-40">
+                            Ulang
+                        </button>
+                    `}
                     <button onclick="checkArrangeAnswer()" ${state.answered ? "disabled" : ""}
                         class="btn-3d btn-shadow-green bg-emerald-500 text-white font-bold text-lg px-7 py-2.5 rounded-2xl border-2 border-white disabled:opacity-40">
                         Cek Jawaban

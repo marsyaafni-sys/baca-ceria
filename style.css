@@ -556,6 +556,16 @@ header {
     border-radius: 0.85rem;
 }
 
+.quiz-draggable-tile {
+    touch-action: none;
+    cursor: grab;
+}
+
+.quiz-draggable-tile.is-dragging {
+    opacity: 0.55;
+    cursor: grabbing;
+}
+
 .quiz-feedback-card {
     margin: 1rem 1.1rem 0;
     border-width: 1px;
