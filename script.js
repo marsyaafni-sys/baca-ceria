@@ -1,6 +1,31 @@
-/**
- * Custom Mihua-Style Doodle Animal Mascot SVGs
- */
+// Jembatan suara untuk APK MIT App Inventor
+if (!("speechSynthesis" in window) && window.AppInventor) {
+  let current = null;
+  let id = 0;
+
+  window.SpeechSynthesisUtterance = function (text) {
+    this.text = text;
+    this.rate = 1;
+  };
+
+  window.speechSynthesis = {
+    getVoices: () => [],
+    cancel: () => { current = null; },
+    speak: (utter) => {
+      current = utter;
+      id++;
+      window.AppInventor.setWebViewString(id + "|" + utter.rate + "|" + utter.text);
+    },
+  };
+
+  window.__ttsDone = (doneId) => {
+    if (doneId === id && current && current.onend) {
+      const u = current;
+      current = null;
+      u.onend();
+    }
+  };
+}
 const CATEGORY_MASCOTS = {
   alfabet: `
         <svg class="w-28 h-28 shrink-0" viewBox="0 0 120 120" aria-hidden="true">
