@@ -2357,3 +2357,33 @@ window.onload = function () {
 
   render();
 };
+
+/* ===== Simpan data ke TinyDB (MIT App Inventor) ===== */
+if (window.AppInventor) {
+  const kirim = (perintah, isi = "") =>
+    window.AppInventor.setWebViewString(perintah + "|" + isi);
+
+  const simpanProfilWeb = saveProfile;
+  saveProfile = function () {
+    simpanProfilWeb();
+    kirim("SAVE_PROFILE", JSON.stringify(userProfile));
+  };
+
+  const simpanProgresWeb = saveProgress;
+  saveProgress = function () {
+    simpanProgresWeb();
+    kirim("SAVE_PROGRESS", JSON.stringify(progress));
+  };
+
+  window.__applyAppData = () => {
+    const [p, g] = String(window.AppInventor.getWebViewString()).split("<<<SPLIT>>>");
+    try {
+      if (p) userProfile = JSON.parse(p);
+      if (g) progress = JSON.parse(g);
+    } catch (e) {}
+    updateOpeningGreeting();
+    if (state.view === "home") render();
+  };
+
+  window.addEventListener("load", () => kirim("LOAD_DATA"));
+}
