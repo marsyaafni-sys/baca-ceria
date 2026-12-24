@@ -2000,11 +2000,11 @@ function renderQuiz(root = document.getElementById("app-root")) {
                 <div class="quiz-arrange-actions flex items-center justify-center gap-3">
                     <button onclick="clearTiles()" ${state.answered ? "disabled" : ""}
                         class="btn-3d btn-shadow-slate bg-slate-200 text-slate-700 font-bold px-5 py-2.5 rounded-2xl border-2 border-white disabled:opacity-40">
-                        🔄 Ulang
+                        Ulang
                     </button>
                     <button onclick="checkArrangeAnswer()" ${state.answered ? "disabled" : ""}
                         class="btn-3d btn-shadow-green bg-emerald-500 text-white font-bold text-lg px-7 py-2.5 rounded-2xl border-2 border-white disabled:opacity-40">
-                        Cek Jawaban ✓
+                        Cek Jawaban
                     </button>
                 </div>
             </div>
@@ -2149,14 +2149,14 @@ function renderResult(root) {
                 <div class="grid grid-cols-2 gap-3 mt-5">
                     <button onclick="startQuiz()"
                         class="btn-3d btn-shadow-orange bg-[#FF8533] text-white font-bold text-base py-3 rounded-2xl border-2 border-white">
-                        🔄 Ulangi
+                        Ulangi
                     </button>
                     ${
                       hasNextSub
                         ? `
                         <button onclick="openLesson(${state.subIndex + 1})"
                             class="btn-3d ${cat.shadow} bg-gradient-to-r ${cat.color} text-white font-bold text-base py-3 rounded-2xl border-2 border-white">
-                            Lanjut →
+                            Lanjut 
                         </button>
                     `
                         : `
