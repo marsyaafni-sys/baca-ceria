@@ -1076,15 +1076,17 @@ function buildSukuKataQuiz(subIdx) {
         emoji: item.emoji,
         options: ["1 suku kata", "2 suku kata", "3 suku kata"],
         answer: countStr,
-        explanation: `"${item.word.toUpperCase()}" (${item.parts.map((p) => p.toUpperCase()).join("-")}) punya ${item.parts.length} suku kata.`,
+        explanation: `"${item.word.toUpperCase()}" (${item.parts.map((p) => p.toUpperCase()).join(" ")}) punya ${item.parts.length} suku kata.`,
       });
     } else {
       if (item.parts.length >= 2) {
         const missIdx = item.parts.length === 2 ? 1 : i % item.parts.length;
         const correctPart = item.parts[missIdx].toUpperCase();
         const masked = item.parts
-          .map((p, idx) => (idx === missIdx ? "___" : p.toUpperCase()))
-          .join("-");
+          .map((p, idx) =>
+            idx === missIdx ? "_".repeat(p.length) : p.toUpperCase(),
+          )
+          .join("");
         const allParts = items
           .flatMap((x) => x.parts.map((p) => p.toUpperCase()))
           .filter((p) => p !== correctPart);
@@ -1092,12 +1094,12 @@ function buildSukuKataQuiz(subIdx) {
         qs.push({
           type: "mcq",
           badge: "Lengkapi Suku Kata",
-          prompt: `Lengkapi: ${masked}`,
+          prompt: `Lengkapi kata: ${masked}`,
           audioText: `Lengkapi kata ${item.word}`,
           emoji: item.emoji,
           options: shuffle([correctPart, ...distractors]),
           answer: correctPart,
-          explanation: `Suku kata yang hilang adalah "${correctPart}" → ${item.word.toUpperCase()}.`,
+          explanation: `Suku kata yang tepat adalah "${correctPart}" sehingga menjadi ${item.word.toUpperCase()}.`,
         });
       } else {
         const distractors = shuffle(items.filter((x) => x.word !== item.word))
