@@ -362,25 +362,25 @@ function toggleSound() {
  * INDONESIAN PHONETICS & SPEECH SYNTHESIS
  */
 const ID_LETTER_PHONETICS = {
-    A: 'a', B: 'bé', C: 'cé', D: 'dé', E: 'é', F: 'éf', G: 'gé',
-    H: 'ha', I: 'i', J: 'jé', K: 'ka', L: 'él', M: 'ém', N: 'én',
-    O: 'o', P: 'pé', Q: 'ki', R: 'ér', S: 'és', T: 'té', U: 'u',
-    V: 'vé', W: 'wé', X: 'éks', Y: 'yé', Z: 'zét'
+    A: 'a', B: 'be', C: 'ce', D: 'de', E: 'e', F: 'ef', G: 'ge',
+    H: 'ha', I: 'i', J: 'je', K: 'ka', L: 'el', M: 'em', N: 'en',
+    O: 'o', P: 'pe', Q: 'ki', R: 'er', S: 'es', T: 'te', U: 'u',
+    V: 've', W: 'we', X: 'eks', Y: 'ye', Z: 'zet'
 };
 
 const ID_SYLLABLE_PHONETICS = {
-    ba: 'ba', bi: 'bi', bu: 'bu', be: 'bé', bo: 'bo',
-    ca: 'ca', ci: 'ci', cu: 'cu', ce: 'cé', co: 'co',
-    da: 'da', di: 'di', du: 'du', de: 'dé', do: 'do',
-    ga: 'ga', gi: 'gi', gu: 'gu', ge: 'gé', go: 'go',
-    ka: 'ka', ki: 'ki', ku: 'ku', ke: 'ké', ko: 'ko',
-    la: 'la', li: 'li', lu: 'lu', le: 'lé', lo: 'lo',
-    ma: 'ma', mi: 'mi', mu: 'mu', me: 'mé', mo: 'mo',
-    na: 'na', ni: 'ni', nu: 'nu', ne: 'né', no: 'no',
-    pa: 'pa', pi: 'pi', pu: 'pu', pe: 'pé', po: 'po',
-    ra: 'ra', ri: 'ri', ru: 'ru', re: 'ré', ro: 'ro',
-    sa: 'sa', si: 'si', su: 'su', se: 'sé', so: 'so',
-    ta: 'ta', ti: 'ti', tu: 'tu', te: 'té', to: 'to',
+    ba: 'ba', bi: 'bi', bu: 'bu', be: 'be', bo: 'bo',
+    ca: 'ca', ci: 'ci', cu: 'cu', ce: 'ce', co: 'co',
+    da: 'da', di: 'di', du: 'du', de: 'de', do: 'do',
+    ga: 'ga', gi: 'gi', gu: 'gu', ge: 'ge', go: 'go',
+    ka: 'ka', ki: 'ki', ku: 'ku', ke: 'ke', ko: 'ko',
+    la: 'la', li: 'li', lu: 'lu', le: 'le', lo: 'lo',
+    ma: 'ma', mi: 'mi', mu: 'mu', me: 'me', mo: 'mo',
+    na: 'na', ni: 'ni', nu: 'nu', ne: 'ne', no: 'no',
+    pa: 'pa', pi: 'pi', pu: 'pu', pe: 'pe', po: 'po',
+    ra: 'ra', ri: 'ri', ru: 'ru', re: 're', ro: 'ro',
+    sa: 'sa', si: 'si', su: 'su', se: 'se', so: 'so',
+    ta: 'ta', ti: 'ti', tu: 'tu', te: 'te', to: 'to',
     lah: 'lah', nah: 'nah'
 };
 
@@ -449,24 +449,34 @@ function updateTempoButtons() {
     }
 }
 
-function openVoiceModal() {
+function openSettingsModal() {
     playPop();
     refreshVoices();
     updateTempoButtons();
-    const m = document.getElementById('voice-modal');
+    const m = document.getElementById('settings-modal');
     if (m) {
         m.classList.remove('hidden');
         m.classList.add('flex');
     }
 }
 
-function closeVoiceModal() {
+function closeSettingsModal() {
     playPop();
-    const m = document.getElementById('voice-modal');
+    const m = document.getElementById('settings-modal');
     if (m) {
         m.classList.add('hidden');
         m.classList.remove('flex');
     }
+}
+
+function resetLearningProgress() {
+    const confirmed = window.confirm('Yakin ingin menghapus semua bintang dan capaian belajar? Progres yang dihapus tidak dapat dikembalikan.');
+    if (!confirmed) return;
+
+    progress = { stars: {} };
+    saveProgress();
+    render();
+    showToast('Progres belajar berhasil direset.');
 }
 
 function getEffectiveRate(baseRate) {
@@ -792,7 +802,7 @@ function buildAlfabetQuiz(subIdx) {
                 badge: 'Kenali Huruf',
                 prompt: `Mana huruf "${target} ${target.toLowerCase()}"?`,
                 audioText: `Huruf ${target}`,
-                emoji: '👂',
+                emoji: info.emoji,
                 options: makeOptions(target),
                 answer: target,
                 explanation: `Ini adalah huruf ${target} ${target.toLowerCase()} seperti pada kata ${info.word}.`
@@ -801,9 +811,9 @@ function buildAlfabetQuiz(subIdx) {
             qs.push({
                 type: 'mcq',
                 badge: 'Huruf Awal',
-                prompt: `Gambar ${info.word} diawali huruf apa?`,
+                prompt: `Kata ${info.word} diawali huruf apa?`,
                 audioText: `${info.word}. Diawali huruf apa?`,
-                emoji: info.emoji,
+                emoji: info.emoji, 
                 options: makeOptions(target),
                 answer: target,
                 explanation: `${info.word} diawali huruf ${target}.`
@@ -1407,11 +1417,11 @@ function renderSubChapters(root) {
                             <div class="grid grid-cols-2 gap-2.5">
                                 <button onclick="openLesson(${idx})"
                                     class="btn-3d btn-shadow-slate bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold text-sm sm:text-base py-2.5 rounded-2xl border-2 border-white">
-                                    📚 Belajar
+                                    Belajar
                                 </button>
                                 <button onclick="startQuiz(${idx})"
                                     class="btn-3d ${cat.shadow} bg-gradient-to-b ${cat.color} text-white font-bold text-sm sm:text-base py-2.5 rounded-2xl border-2 border-white">
-                                    🎮 Kuis 10 Soal
+                                    Kuis
                                 </button>
                             </div>
                         </div>
@@ -1624,7 +1634,7 @@ function renderLesson(root) {
 
             <button onclick="startQuiz()"
                 class="btn-3d ${cat.shadow} mt-5 w-full bg-gradient-to-r ${cat.color} text-white font-bold text-xl py-4 rounded-3xl border-4 border-white">
-                🎮 Mulai Kuis 10 Soal!
+                Mulai Kuis 10 Soal!
             </button>
         </div>
     `;
@@ -1846,10 +1856,10 @@ window.onload = function () {
             if (e.target === loginModal) closeLoginModal();
         });
     }
-    const voiceModal = document.getElementById('voice-modal');
-    if (voiceModal) {
-        voiceModal.addEventListener('click', (e) => {
-            if (e.target === voiceModal) closeVoiceModal();
+    const settingsModal = document.getElementById('settings-modal');
+    if (settingsModal) {
+        settingsModal.addEventListener('click', (e) => {
+            if (e.target === settingsModal) closeSettingsModal();
         });
     }
 

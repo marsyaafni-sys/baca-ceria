@@ -272,13 +272,13 @@
                     </span>
                 </button>
 
-                <!-- Right: Star Counter + Sound Settings + Sound Toggle -->
+                <!-- Right: Star Counter + Settings + Sound Toggle -->
                 <div class="flex items-center gap-1.5 shrink-0">
                     <div title="Total Bintang" class="bg-[#FFF4D6] border-2 border-[#FCCA59] text-[#8A5A00] font-extrabold text-xs px-2.5 py-1.5 rounded-full flex items-center gap-1">
                         <span>⭐</span>
                         <span id="total-stars-count">0</span>
                     </div>
-                    <button id="btn-voice-settings" onclick="openVoiceModal()" title="Pengaturan Suara"
+                    <button id="btn-settings" onclick="openSettingsModal()" title="Pengaturan"
                         class="btn-3d bg-[#F2E9DD] hover:bg-[#E7DAC9] text-base w-9 h-9 rounded-full flex items-center justify-center">
                         <span>⚙️</span>
                     </button>
@@ -302,15 +302,15 @@
         Pesan
     </div>
 
-    <!-- Voice-Over Settings Modal -->
-    <div id="voice-modal" class="fixed inset-0 z-[170] bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="fixed inset-0 z-[170] bg-slate-900/50 backdrop-blur-sm hidden items-center justify-center p-4">
         <div class="bg-white border-4 border-white rounded-[2rem] shadow-2xl w-full max-w-md p-5 sm:p-6 view-enter">
             <div class="flex items-center justify-between mb-4">
                 <div class="flex items-center gap-2">
-                    <span class="text-2xl">🗣️</span>
-                    <h3 class="text-xl font-bold text-slate-800">Pengaturan Suara</h3>
+                    <span class="text-2xl">⚙️</span>
+                    <h3 class="text-xl font-bold text-slate-800">Pengaturan</h3>
                 </div>
-                <button onclick="closeVoiceModal()" class="btn-3d bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold w-9 h-9 rounded-xl flex items-center justify-center">✕</button>
+                <button onclick="closeSettingsModal()" class="btn-3d bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold w-9 h-9 rounded-xl flex items-center justify-center">✕</button>
             </div>
 
             <div class="space-y-4">
@@ -344,6 +344,14 @@
                     <button onclick="testIndonesianVoice(this)"
                         class="btn-3d btn-shadow-amber w-full bg-amber-400 text-slate-900 font-bold text-base py-3 rounded-2xl border-2 border-white flex items-center justify-center gap-2">
                         <span>🔊</span> Tes Suara: C - A = CA
+                    </button>
+                </div>
+
+                <div class="border-t-2 border-slate-100 pt-4">
+                    <p class="text-xs font-nunito font-bold text-slate-500 mb-2">Hapus semua bintang dan capaian belajar.</p>
+                    <button onclick="resetLearningProgress()"
+                        class="btn-3d w-full bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-sm py-3 rounded-2xl border-2 border-rose-200 flex items-center justify-center gap-2">
+                        <span>🗑️</span> Reset Progres Belajar
                     </button>
                 </div>
             </div>
