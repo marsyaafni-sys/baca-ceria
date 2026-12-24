@@ -778,7 +778,7 @@ const LETTER_BANK = {
   N: { word: "Nanas", emoji: "🍍", blank: "_anas" },
   O: { word: "Obor", emoji: "🔥", blank: "_bor" },
   P: { word: "Pisang", emoji: "🍌", blank: "_isang" },
-  Q: { word: "Qur'an", emoji: "📖", blank: "_uran" },
+  Q: { word: "Quran", emoji: "📖", blank: "_uran" },
   R: { word: "Rusa", emoji: "🦌", blank: "_usa" },
   S: { word: "Sapi", emoji: "🐄", blank: "_api" },
   T: { word: "Topi", emoji: "🧢", blank: "_opi" },
