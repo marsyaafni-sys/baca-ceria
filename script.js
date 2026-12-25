@@ -1,6 +1,31 @@
-/**
- * Custom Mihua-Style Doodle Animal Mascot SVGs
- */
+// Jembatan suara untuk APK MIT App Inventor
+if (!("speechSynthesis" in window) && window.AppInventor) {
+  let current = null;
+  let id = 0;
+
+  window.SpeechSynthesisUtterance = function (text) {
+    this.text = text;
+    this.rate = 1;
+  };
+
+  window.speechSynthesis = {
+    getVoices: () => [],
+    cancel: () => { current = null; },
+    speak: (utter) => {
+      current = utter;
+      id++;
+      window.AppInventor.setWebViewString(id + "|" + utter.rate + "|" + utter.text);
+    },
+  };
+
+  window.__ttsDone = (doneId) => {
+    if (doneId === id && current && current.onend) {
+      const u = current;
+      current = null;
+      u.onend();
+    }
+  };
+}
 const CATEGORY_MASCOTS = {
   alfabet: `
         <svg class="w-28 h-28 shrink-0" viewBox="0 0 120 120" aria-hidden="true">
@@ -152,13 +177,22 @@ function escapeHtml(str) {
 }
 
 function updateOpeningGreeting() {
+  const sudahLogin = Boolean(userProfile && userProfile.name);
+
+  const loginBtn = document.querySelector(
+    '.opening-actions button[onclick="openLoginModal()"]',
+  );
+  if (loginBtn) {
+    loginBtn.classList.toggle("hidden", sudahLogin);
+    // Kalau Login hilang, tombol Mulai jadi selebar penuh
+    loginBtn.parentElement.classList.toggle("grid-cols-2", !sudahLogin);
+  }
+
   const hint = document.getElementById("opening-user-hint");
   if (!hint) return;
-  if (userProfile && userProfile.name) {
-    hint.textContent = `Halo, ${userProfile.name}! Ketuk Mulai untuk belajar ✨`;
-  } else {
-    hint.textContent = "Masuk atau langsung ketuk Mulai ✨";
-  }
+  hint.textContent = sudahLogin
+    ? `Halo, ${userProfile.name}! Ketuk Mulai untuk belajar ✨`
+    : "Masuk atau langsung ketuk Mulai ✨";
 }
 
 function renderLoginAvatars() {
@@ -753,7 +787,7 @@ const LETTER_BANK = {
   N: { word: "Nanas", emoji: "🍍", blank: "_anas" },
   O: { word: "Obor", emoji: "🔥", blank: "_bor" },
   P: { word: "Pisang", emoji: "🍌", blank: "_isang" },
-  Q: { word: "Qur'an", emoji: "📖", blank: "_uran" },
+  Q: { word: "Quran", emoji: "📖", blank: "_uran" },
   R: { word: "Rusa", emoji: "🦌", blank: "_usa" },
   S: { word: "Sapi", emoji: "🐄", blank: "_api" },
   T: { word: "Topi", emoji: "🧢", blank: "_opi" },
@@ -2334,3 +2368,33 @@ window.onload = function () {
 
   render();
 };
+
+/* ===== Simpan data ke TinyDB (MIT App Inventor) ===== */
+if (window.AppInventor) {
+  const kirim = (perintah, isi = "") =>
+    window.AppInventor.setWebViewString(perintah + "|" + isi);
+
+  const simpanProfilWeb = saveProfile;
+  saveProfile = function () {
+    simpanProfilWeb();
+    kirim("SAVE_PROFILE", JSON.stringify(userProfile));
+  };
+
+  const simpanProgresWeb = saveProgress;
+  saveProgress = function () {
+    simpanProgresWeb();
+    kirim("SAVE_PROGRESS", JSON.stringify(progress));
+  };
+
+  window.__applyAppData = () => {
+    const [p, g] = String(window.AppInventor.getWebViewString()).split("<<<SPLIT>>>");
+    try {
+      if (p) userProfile = JSON.parse(p);
+      if (g) progress = JSON.parse(g);
+    } catch (e) {}
+    updateOpeningGreeting();
+    if (state.view === "home") render();
+  };
+
+  window.addEventListener("load", () => kirim("LOAD_DATA"));
+}
