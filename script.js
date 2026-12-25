@@ -177,13 +177,22 @@ function escapeHtml(str) {
 }
 
 function updateOpeningGreeting() {
+  const sudahLogin = Boolean(userProfile && userProfile.name);
+
+  const loginBtn = document.querySelector(
+    '.opening-actions button[onclick="openLoginModal()"]',
+  );
+  if (loginBtn) {
+    loginBtn.classList.toggle("hidden", sudahLogin);
+    // Kalau Login hilang, tombol Mulai jadi selebar penuh
+    loginBtn.parentElement.classList.toggle("grid-cols-2", !sudahLogin);
+  }
+
   const hint = document.getElementById("opening-user-hint");
   if (!hint) return;
-  if (userProfile && userProfile.name) {
-    hint.textContent = `Halo, ${userProfile.name}! Ketuk Mulai untuk belajar ✨`;
-  } else {
-    hint.textContent = "Masuk atau langsung ketuk Mulai ✨";
-  }
+  hint.textContent = sudahLogin
+    ? `Halo, ${userProfile.name}! Ketuk Mulai untuk belajar ✨`
+    : "Masuk atau langsung ketuk Mulai ✨";
 }
 
 function renderLoginAvatars() {
